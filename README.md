@@ -36,11 +36,11 @@ The MVP uses local mock documentation and simple retrieval to keep the system tr
 
 ## Local Setup
 
-This project pins direct npm dependency versions and uses project-level install guardrails because of recent npm supply-chain incidents. Avoid `npm install` without reviewing `.npmrc` and `package-lock.json`.
+This project uses pnpm, pins direct dependency versions, and uses project-level install guardrails because of recent npm supply-chain incidents. Avoid adding or upgrading packages without reviewing `.npmrc` and `pnpm-lock.yaml`.
 
 ```bash
-npm ci --ignore-scripts
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 Then open `http://localhost:3000`.
@@ -48,8 +48,8 @@ Then open `http://localhost:3000`.
 If the lockfile needs to be regenerated intentionally:
 
 ```bash
-npm install --package-lock-only --ignore-scripts --before=2026-05-09T00:00:00.000Z
-npm audit --audit-level=high
+pnpm install --lockfile-only
+pnpm audit --audit-level=high
 ```
 
 ## Environment Variables
@@ -97,7 +97,7 @@ Screenshots can be added here after the first visual pass.
 - `.env.local` is ignored by git.
 - Mock documentation is fictional and generic.
 - No real exchange-specific private API details or confidential company information are included.
-- Dependency versions are pinned exactly, install scripts are disabled by default, and package resolution is date-gated through `.npmrc`.
+- Dependency versions are pinned exactly, install scripts are disabled by default, and `.npmrc` only lets pnpm resolve package versions that have been published for at least 7 days.
 
 ## Future Improvements
 
